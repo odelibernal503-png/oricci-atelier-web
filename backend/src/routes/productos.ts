@@ -56,7 +56,12 @@ const catalogoPostres: Producto[] = [
 
 // GET /api/productos -> todo el catalogo
 router.get('/', (_req: Request, res: Response) => {
-  res.json(catalogoPostres);
+  const nodeName = process.env.NODE_NAME || 'nodo-1';
+  res.status(200).json({
+    ok: true,
+    servedBy: nodeName,
+    productos: catalogoPostres
+  });
 });
 
 // GET /api/productos/:categoria -> filtra por cupcakes, galletas, pasteles o vasos
