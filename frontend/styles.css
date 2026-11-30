@@ -197,3 +197,18 @@ body {
     background-color: #16a34a;
     display: inline-block;
 }
+
+.cluster-status-dot {
+    animation: pulso-nodo 2s ease-in-out infinite;
+}
+
+@keyframes pulso-nodo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+@media (max-width: 480px) {
+    .cluster-status-bar {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+}
