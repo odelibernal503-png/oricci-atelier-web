@@ -56,18 +56,27 @@ oricci-atelier-web/
 | `GET` | `/api/pedidos` | Lista los pedidos registrados |
 | `POST` | `/api/pedidos` | Registra un pedido personalizado (`400` si faltan campos obligatorios) |
 
+## 🚀 Cómo levantar el proyecto
 
 **1. Clonar el repositorio**
 
+```bash
 git clone [https://github.com/odelibernal503-png/oricci-atelier-web.git](https://github.com/odelibernal503-png/oricci-atelier-web.git)
 cd oricci-atelier-web
 
 docker compose up -d --build
 
 docker compose ps
-curl http://localhost/health
-curl http://localhost/api/productos
 
+curl -i http://localhost:8081/health
+curl -i http://localhost:8082/health
+curl http://localhost:8081/api/productos
+
+Frontend / Proxy Nodo 1: http://localhost:8081
+
+Frontend / Proxy Nodo 2: http://localhost:8082
+
+Backend Directo Nodo 1 y 2: puertos 4001 y 4002
 
 ## 🖼️ Evidencias
 Las capturas y pruebas de funcionamiento (despliegue, balanceo de carga, failover y consumo de la API) se adjuntan en el documento de entrega del laboratorio y en los respaldos de docs/.
